@@ -191,7 +191,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
 
   return (
     <>
-      <DialogHeader className="text-left">
+      <DialogHeader className="text-center sm:text-center">
         <DialogTitle>{tool.name}</DialogTitle>
         <DialogDescription className="mt-1">{tool.description}</DialogDescription>
       </DialogHeader>
@@ -207,7 +207,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
         }}
       />
       <form onSubmit={submit} noValidate className="grid gap-2 print-hide">
-        <label htmlFor={inputId} className="text-center text-sm font-medium">
+        <label htmlFor={inputId} className="text-sm font-medium">
           {tool.inputLabel}
         </label>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
@@ -266,7 +266,6 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
               Use example: {tool.example}
             </button>
           )}
-          <span className="text-muted-foreground">Live data · coin charged only on success</span>
         </div>
       </form>
 
@@ -427,7 +426,7 @@ export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
         )}
 
         <div className="min-h-5 text-xs">
-          {error !== null ? <p role="alert" className="text-destructive">{error}</p> : <span className="text-muted-foreground">Live data · coin charged only after OTP verification returns data.</span>}
+          {error !== null ? <p role="alert" className="text-destructive">{error}</p> : null}
         </div>
       </form>
 
