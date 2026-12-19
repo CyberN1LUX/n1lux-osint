@@ -80,7 +80,7 @@ function LoginPage() {
     setInfo(null);
     void navigate({
       to: "/login",
-      search: (prev: { mode?: "signin" | "signup" | "forgot"; redirect?: string }) => ({ ...prev, mode: nextMode }),
+      search: (prev: { mode?: "signin" | "signup" | "forgot" | undefined; redirect?: string | undefined }) => ({ ...prev, mode: nextMode }),
       replace: true,
     });
   };
@@ -254,4 +254,5 @@ function LoginPage() {
     />
   );
 }
+
 

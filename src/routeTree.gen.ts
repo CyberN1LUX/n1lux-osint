@@ -26,6 +26,7 @@ import { Route as ApiFamilyInfoLookupRouteImport } from './routes/api/family-inf
 import { Route as ApiFamilyInfoStatusRouteImport } from './routes/api/family-info/status'
 import { Route as ApiMeraRationDetailsRouteImport } from './routes/api/mera-ration/details'
 import { Route as ApiMeraRationFinishRouteImport } from './routes/api/mera-ration/finish'
+import { Route as ApiMeraRationLookupRouteImport } from './routes/api/mera-ration/lookup'
 import { Route as ApiMeraRationStartRouteImport } from './routes/api/mera-ration/start'
 import { Route as ApiMeraRationTokenizeRouteImport } from './routes/api/mera-ration/tokenize'
 import { Route as ApiTruecallerBulkRouteImport } from './routes/api/truecaller/bulk'
@@ -118,6 +119,11 @@ const ApiMeraRationFinishRoute = ApiMeraRationFinishRouteImport.update({
   path: '/api/mera-ration/finish',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMeraRationLookupRoute = ApiMeraRationLookupRouteImport.update({
+  id: '/api/mera-ration/lookup',
+  path: '/api/mera-ration/lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMeraRationStartRoute = ApiMeraRationStartRouteImport.update({
   id: '/api/mera-ration/start',
   path: '/api/mera-ration/start',
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
@@ -192,6 +199,7 @@ export interface FileRoutesByTo {
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
@@ -218,6 +226,7 @@ export interface FileRoutesById {
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
   '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
   '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/lookup': typeof ApiMeraRationLookupRoute
   '/api/mera-ration/start': typeof ApiMeraRationStartRoute
   '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
   '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/api/family-info/status'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
+    | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
     | '/api/truecaller/bulk'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
     | '/api/family-info/status'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
+    | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
     | '/api/truecaller/bulk'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/api/family-info/status'
     | '/api/mera-ration/details'
     | '/api/mera-ration/finish'
+    | '/api/mera-ration/lookup'
     | '/api/mera-ration/start'
     | '/api/mera-ration/tokenize'
     | '/api/truecaller/bulk'
@@ -321,6 +333,7 @@ export interface RootRouteChildren {
   ApiFamilyInfoStatusRoute: typeof ApiFamilyInfoStatusRoute
   ApiMeraRationDetailsRoute: typeof ApiMeraRationDetailsRoute
   ApiMeraRationFinishRoute: typeof ApiMeraRationFinishRoute
+  ApiMeraRationLookupRoute: typeof ApiMeraRationLookupRoute
   ApiMeraRationStartRoute: typeof ApiMeraRationStartRoute
   ApiMeraRationTokenizeRoute: typeof ApiMeraRationTokenizeRoute
   ApiTruecallerBulkRoute: typeof ApiTruecallerBulkRoute
@@ -450,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMeraRationFinishRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mera-ration/lookup': {
+      id: '/api/mera-ration/lookup'
+      path: '/api/mera-ration/lookup'
+      fullPath: '/api/mera-ration/lookup'
+      preLoaderRoute: typeof ApiMeraRationLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/mera-ration/start': {
       id: '/api/mera-ration/start'
       path: '/api/mera-ration/start'
@@ -513,6 +533,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFamilyInfoStatusRoute: ApiFamilyInfoStatusRoute,
   ApiMeraRationDetailsRoute: ApiMeraRationDetailsRoute,
   ApiMeraRationFinishRoute: ApiMeraRationFinishRoute,
+  ApiMeraRationLookupRoute: ApiMeraRationLookupRoute,
   ApiMeraRationStartRoute: ApiMeraRationStartRoute,
   ApiMeraRationTokenizeRoute: ApiMeraRationTokenizeRoute,
   ApiTruecallerBulkRoute: ApiTruecallerBulkRoute,

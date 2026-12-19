@@ -1,5 +1,5 @@
 ﻿import { useNavigate } from "@tanstack/react-router";
-import { KeyRound, Search, Send } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { toast } from "sonner";
@@ -16,10 +16,7 @@ import {
 } from "@/lib/auth/account";
 import {
   fetchStates,
-  finishRationOtp,
   runLiveLookup,
-  startRationOtp,
-  type RationOtpStart,
   type StateOption,
 } from "@/lib/osint/live-tools";
 import type { LookupResult } from "@/lib/osint/mock-data";
@@ -125,7 +122,7 @@ function GateNotice({
   );
 }
 
-/** Live lookup for Truecaller, PM-JAY (Aadhaar/Ration/ABHA/PM-JAY ID) and UMANG family info. */
+/** Live lookup for connected JSON APIs. */
 export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
   const navigate = useNavigate();
   const gate = useLookupGate();
@@ -268,180 +265,3 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
   );
 }
 
-/** Two-step Mera Ration flow: Aadhaar -> OTP -> details. */
-export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
-  const navigate = useNavigate();
-  const gate = useLookupGate();
-  const [aadhaar, setAadhaar] = useState(initialQuery);
-  const [otp, setOtp] = useState("");
-  const [start, setStart] = useState<RationOtpStart | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<LookupResult | null>(null);
-
-  const sendOtp = async (event: FormEvent) => {
-    event.preventDefault();
-    if (loading) return;
-    if (gate.user === null) {
-      setError(`Sign in to run a lookup (${SIGNUP_BONUS_COINS} free coins on sign up).`);
-      return;
-    }
-    const checked = validateInput("rationOtp", aadhaar);
-    if (!checked.ok) {
-      setError(checked.error);
-      return;
-    }
-    setError(null);
-    setResult(null);
-    setLoading(true);
-    try {
-      const response = await startRationOtp(checked.value);
-      if (!response.ok && response.txnId === "") {
-        throw new Error(response.message !== "" ? response.message : "Could not send OTP.");
-      }
-      setStart(response);
-      setResult({
-        demo: false,
-        notice: "Live Mera Ration OTP result",
-        toolId: "rationOtp",
-        tool: "Mera Ration (Aadhaar OTP)",
-        query: checked.value,
-        generatedAt: new Date().toISOString(),
-        fields: [
-          ...(response.rationCardNumber !== ""
-            ? [{ label: "Ration Card Number", value: response.rationCardNumber }]
-            : []),
-          ...(response.message !== "" ? [{ label: "Message", value: response.message }] : []),
-          { label: "OTP Status", value: response.txnId !== "" ? "OTP sent" : "OTP not confirmed" },
-        ],
-        raw: response.raw,
-      });
-      if (response.message !== "") toast.success(response.message);
-    } catch (caught) {
-      const message = errorMessage(caught, "Could not send OTP.");
-      setError(message);
-      toast.error(message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const verifyOtp = async (event: FormEvent) => {
-    event.preventDefault();
-    if (loading || start === null) return;
-    if (otp.trim().length < 4) {
-      setError("Enter the OTP you received.");
-      return;
-    }
-    setError(null);
-    setLoading(true);
-    try {
-      const live = await finishRationOtp(aadhaar.replace(/[\s-]/g, ""), otp.trim(), start);
-      const chargeError = await gate.charge();
-      if (chargeError !== null) {
-        setError(chargeError);
-        toast.error(chargeError);
-        return;
-      }
-      setResult(live);
-      gate.recordSearch("rationOtp", aadhaar.replace(/[\s-]/g, ""));
-    } catch (caught) {
-      const message = errorMessage(caught, "OTP verification failed.");
-      setError(message);
-      toast.error(message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <>
-      <DialogHeader className="text-center sm:text-center">
-        <DialogTitle>Mera Ration (Aadhaar OTP)</DialogTitle>
-        <DialogDescription className="mt-1">
-          Enter Aadhaar to send OTP and fetch ration details.
-        </DialogDescription>
-      </DialogHeader>
-      <GateNotice
-        user={gate.user}
-        coins={gate.coins}
-        dailyBonusAvailable={gate.dailyBonusAvailable}
-        claiming={gate.claiming}
-        onClaim={() => void gate.claim()}
-        onLogin={() => {
-          onClose();
-          void navigate({ to: "/login" });
-        }}
-      />
-
-      <form onSubmit={start === null ? sendOtp : verifyOtp} noValidate className="grid gap-2 print-hide">
-        <label htmlFor="ration-aadhaar" className="text-sm font-medium">12-digit Aadhaar</label>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-          <Input
-            id="ration-aadhaar"
-            value={aadhaar}
-            onChange={(event) => setAadhaar(event.target.value)}
-            placeholder="e.g. 2345 6789 0123"
-            inputMode="numeric"
-            autoComplete="off"
-            disabled={start !== null}
-            className="h-11 rounded-xl bg-glass"
-          />
-          {start === null ? (
-            <Button type="submit" disabled={loading} className="h-11 rounded-xl bg-gradient-brand px-5">
-              <Send aria-hidden />
-              {loading ? "Sending" : "Send OTP"}
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                setStart(null);
-                setOtp("");
-                setResult(null);
-              }}
-              className="h-11 rounded-xl"
-            >
-              Change
-            </Button>
-          )}
-        </div>
-
-        {start !== null && (
-          <>
-            <label htmlFor="ration-otp" className="text-sm font-medium">OTP</label>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-              <Input
-                id="ration-otp"
-                value={otp}
-                onChange={(event) => setOtp(event.target.value)}
-                placeholder="Enter OTP"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                className="h-11 rounded-xl bg-glass"
-              />
-              <Button type="submit" disabled={loading} className="h-11 rounded-xl bg-gradient-brand px-5">
-                <KeyRound aria-hidden />
-                {loading ? "Verifying" : "Verify"}
-              </Button>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              OTP requested{start.rationCardNumber !== "" ? ` · card ${start.rationCardNumber}` : ""}.
-            </p>
-          </>
-        )}
-
-        <div className="min-h-5 text-xs">
-          {error !== null ? <p role="alert" className="text-destructive">{error}</p> : null}
-        </div>
-      </form>
-
-      <div aria-live="polite">
-        {loading && <ResultSkeleton />}
-        {!loading && result !== null && <ResultCard key={result.generatedAt} result={result} />}
-        {!loading && result === null && null}
-      </div>
-    </>
-  );
-}

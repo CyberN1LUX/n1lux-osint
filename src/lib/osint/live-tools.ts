@@ -24,6 +24,9 @@ const HIDDEN_KEYS: ReadonlySet<string> = new Set([
   "authorization",
   "key",
   "userid",
+  "txnId",
+  "imeiNo",
+  "otp",
 ]);
 
 export type LiveOptions = {
@@ -31,16 +34,6 @@ export type LiveOptions = {
 };
 
 export type StateOption = { state: string; code: string };
-
-export type RationOtpStart = {
-  ok: boolean;
-  token: string;
-  txnId: string;
-  imeiNo: string;
-  rationCardNumber: string;
-  message: string;
-  raw: Record<string, unknown>;
-};
 
 export function isLiveTool(toolId: ToolId): boolean {
   return LIVE_TOOLS.has(toolId);
@@ -185,7 +178,8 @@ export async function runLiveLookup(
       );
       break;
     case "rationOtp":
-      throw new Error("Use the OTP steps to look up Mera Ration details.");
+      body = await fetchRecord(`/api/mera-ration/lookup?aadhaar=${encodeURIComponent(query)}`);
+      break;
     default:
       throw new Error(`${getTool(toolId)?.name ?? toolId} is not connected to a live API.`);
   }
@@ -200,54 +194,6 @@ export async function runLiveLookup(
     ...base,
     fields: flatten(payload),
     photos: [...new Set(photosFrom(payload))],
-    raw: body,
-  };
-}
-
-export async function startRationOtp(aadhaar: string): Promise<RationOtpStart> {
-  const body = await fetchRecord(`/api/mera-ration/start?aadhaar=${encodeURIComponent(aadhaar)}`);
-  const inner = isRecord(body["response"]) ? body["response"] : body;
-  return {
-    ok: body["ok"] !== false,
-    token: readString(body, "token"),
-    txnId: readString(body, "txnId") || readString(inner, "txnId"),
-    imeiNo: readString(body, "imeiNo") || readString(inner, "imeiNo"),
-    rationCardNumber:
-      readString(body, "rationCardNumber") || readString(inner, "rationCardNumber"),
-    message: readString(body, "message") || readString(inner, "message"),
-    raw: body,
-  };
-}
-
-export async function finishRationOtp(
-  aadhaar: string,
-  otp: string,
-  start: RationOtpStart,
-): Promise<LookupResult> {
-  const params = new URLSearchParams({
-    aadhaar,
-    otp,
-    txn: start.txnId,
-  });
-  if (start.imeiNo !== "") params.set("imei", start.imeiNo);
-  if (start.rationCardNumber !== "") params.set("rcn", start.rationCardNumber);
-
-  const body = await fetchRecord(`/api/mera-ration/finish?${params.toString()}`);
-  if (body["ok"] !== true) {
-    const response = isRecord(body["response"]) ? body["response"] : body;
-    const message =
-      readString(body, "error") ||
-      readString(response, "message") ||
-      "OTP could not be verified.";
-    throw new Error(message);
-  }
-
-  const base = resultBase("rationOtp", aadhaar);
-  return {
-    ...base,
-    notice: "Live Mera Ration result",
-    fields: flatten(body["details"] ?? body),
-    photos: [...new Set(photosFrom(body["details"] ?? body))],
     raw: body,
   };
 }

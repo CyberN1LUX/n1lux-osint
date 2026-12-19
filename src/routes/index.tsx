@@ -51,7 +51,7 @@ function Index() {
   const selectCategory = (id: string) => {
     void navigate({
       to: ".",
-      search: (prev: { cat?: string }) => ({ ...prev, cat: id === "all" ? undefined : id }),
+      search: (prev: { cat?: string | undefined }) => ({ ...prev, cat: id === "all" ? undefined : id }),
       replace: true,
       resetScroll: false,
     });
@@ -136,4 +136,5 @@ function Index() {
     </div>
   );
 }
+
 

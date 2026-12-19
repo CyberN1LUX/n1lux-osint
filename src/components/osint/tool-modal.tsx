@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+﻿import { useNavigate } from "@tanstack/react-router";
 import { Gift, LogIn, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -14,7 +14,7 @@ import { isLiveTool } from "@/lib/osint/live-tools";
 import { buildMockResult, type MockResult } from "@/lib/osint/mock-data";
 import { getTool, type Tool } from "@/lib/osint/tools";
 import { validateInput } from "@/lib/osint/validators";
-import { LiveToolLookup, RationOtpLookup } from "./live-tool-lookup";
+import { LiveToolLookup } from "./live-tool-lookup";
 import { useOsint } from "./osint-provider";
 import { ResultCard, ResultSkeleton } from "./result-card";
 
@@ -238,11 +238,7 @@ function ToolLookup({
       <div aria-live="polite">
         {loading && <ResultSkeleton />}
         {!loading && result !== null && <ResultCard key={result.generatedAt} result={result} />}
-        {!loading && result === null && (
-          <p className="rounded-[18px] border border-dashed border-glass-border p-5 text-center text-sm text-muted-foreground">
-            Enter a value and press Search to see a sample result ({LOOKUP_COIN_COST} coin).
-          </p>
-        )}
+        {!loading && result === null && null}
       </div>
     </>
   );
@@ -263,14 +259,7 @@ export function ToolModal() {
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         {tool !== undefined && launch !== null && (
           <>
-            {tool.otpFlow === true ? (
-              <RationOtpLookup
-                key={`${tool.id}-${launch.nonce}`}
-                tool={tool}
-                initialQuery={launch.query}
-                onClose={closeTool}
-              />
-            ) : isLiveTool(tool.id) ? (
+            {isLiveTool(tool.id) ? (
               <LiveToolLookup
                 key={`${tool.id}-${launch.nonce}`}
                 tool={tool}

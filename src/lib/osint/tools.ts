@@ -53,8 +53,7 @@ export type Tool = {
   live?: boolean;
   /** PM-JAY tools need a state before they can query NHA. */
   needsState?: boolean;
-  /** Mera Ration needs a second step after the OTP arrives. */
-  otpFlow?: boolean;
+
 };
 
 export const CATEGORIES: readonly Category[] = [
@@ -151,17 +150,16 @@ export const TOOLS: readonly Tool[] = [
   },
   {
     id: "rationOtp",
-    name: "Mera Ration (Aadhaar OTP)",
+    name: "Aadhaar to Ration Info",
     category: "identity",
-    description: "Send OTP to the Aadhaar-linked mobile, then view ration and family details.",
+    description: "Fetch ration details from Aadhaar number.",
     icon: ShieldCheck,
     inputLabel: "12-digit Aadhaar",
-    placeholder: "e.g. 2345 6789 0123",
-    example: "2345 6789 0123",
+    placeholder: "e.g. 847249580454",
+    example: "847249580454",
     inputMode: "numeric",
-    keywords: ["mera ration", "otp", "aadhaar", "entitlement", "family"],
+    keywords: ["mera ration", "aadhaar", "ration", "family", "entitlement"],
     live: true,
-    otpFlow: true,
   },
   {
     id: "ip",
@@ -246,3 +244,4 @@ export function filterTools(query: string, category: string, favorites: readonly
     return haystack.includes(needle);
   });
 }
+
