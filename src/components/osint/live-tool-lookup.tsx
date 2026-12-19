@@ -271,11 +271,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
       <div aria-live="polite">
         {loading && <ResultSkeleton />}
         {!loading && result !== null && <ResultCard key={result.generatedAt} result={result} />}
-        {!loading && result === null && (
-          <p className="rounded-[18px] border border-dashed border-glass-border p-5 text-center text-sm text-muted-foreground">
-            Enter a value and press Search to query the connected API.
-          </p>
-        )}
+        {!loading && result === null && null}
       </div>
     </>
   );
