@@ -98,18 +98,20 @@ function GateNotice({
 }) {
   if (user === null) {
     return (
-      <button
-        type="button"
-        onClick={onLogin}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
-      >
-        <CoinIcon className="w-4 text-[10px]" />
-        Sign in · {SIGNUP_BONUS_COINS} free coins
-      </button>
+      <div className="flex justify-center">
+        <button
+          type="button"
+          onClick={onLogin}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+        >
+          <CoinIcon className="w-4 text-[10px]" />
+          Sign in · {SIGNUP_BONUS_COINS} free coins
+        </button>
+      </div>
     );
   }
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center justify-center gap-2">
       <span className="inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-glass px-3 py-1 text-xs font-medium text-foreground">
         <CoinIcon className="w-4 text-[10px]" />
         {coins} coins · {LOOKUP_COIN_COST} coin/lookup
@@ -205,7 +207,7 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
         }}
       />
       <form onSubmit={submit} noValidate className="grid gap-2 print-hide">
-        <label htmlFor={inputId} className="text-sm font-medium">
+        <label htmlFor={inputId} className="text-center text-sm font-medium">
           {tool.inputLabel}
         </label>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
