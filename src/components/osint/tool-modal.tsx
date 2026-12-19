@@ -200,21 +200,11 @@ function ToolLookup({
             {loading ? "Searching" : "Search"}
           </Button>
         </div>
-        <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-          {error !== null ? (
-            <p id={`${inputId}-error`} role="alert" className="text-destructive">
-              {error}
-            </p>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setInput(tool.example)}
-              className="cursor-pointer rounded text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              Use example: {tool.example}
-            </button>
-          )}
-        </div>
+        {error !== null ? (
+          <p id={`${inputId}-error`} role="alert" className="text-xs text-destructive">
+            {error}
+          </p>
+        ) : null}
 
         {user === null && (
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-glass-border bg-glass px-3.5 py-2.5 text-xs">

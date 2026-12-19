@@ -252,21 +252,11 @@ export function LiveToolLookup({ tool, initialQuery, onClose }: LookupProps) {
           </div>
         )}
 
-        <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-          {error !== null ? (
-            <p role="alert" className="text-destructive">
-              {error}
-            </p>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setInput(tool.example)}
-              className="cursor-pointer rounded text-primary underline-offset-4 hover:underline"
-            >
-              Use example: {tool.example}
-            </button>
-          )}
-        </div>
+        {error !== null ? (
+          <p role="alert" className="text-xs text-destructive">
+            {error}
+          </p>
+        ) : null}
       </form>
 
       <div aria-live="polite">
