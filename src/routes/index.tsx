@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { SearchX, Star } from "lucide-react";
 import { z } from "zod";
 
@@ -51,7 +51,7 @@ function Index() {
   const selectCategory = (id: string) => {
     void navigate({
       to: ".",
-      search: (prev) => ({ ...prev, cat: id === "all" ? undefined : id }),
+      search: (prev: { cat?: string }) => ({ ...prev, cat: id === "all" ? undefined : id }),
       replace: true,
       resetScroll: false,
     });
@@ -136,3 +136,4 @@ function Index() {
     </div>
   );
 }
+

@@ -16,8 +16,11 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiAyushmanAadhaarRouteImport } from './routes/api/ayushman/aadhaar'
+import { Route as ApiAyushmanAbhaRouteImport } from './routes/api/ayushman/abha'
 import { Route as ApiAyushmanPhotoRouteImport } from './routes/api/ayushman/photo'
-import { Route as ApiAyushmanPmjayRouteImport } from './routes/api/ayushman/pmjay'
+import { Route as ApiAyushmanPmjayIdRouteImport } from './routes/api/ayushman/pmjay-id'
+import { Route as ApiAyushmanRationRouteImport } from './routes/api/ayushman/ration'
 import { Route as ApiAyushmanStatesRouteImport } from './routes/api/ayushman/states'
 import { Route as ApiFamilyInfoLookupRouteImport } from './routes/api/family-info/lookup'
 import { Route as ApiFamilyInfoStatusRouteImport } from './routes/api/family-info/status'
@@ -65,14 +68,29 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAyushmanAadhaarRoute = ApiAyushmanAadhaarRouteImport.update({
+  id: '/api/ayushman/aadhaar',
+  path: '/api/ayushman/aadhaar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAyushmanAbhaRoute = ApiAyushmanAbhaRouteImport.update({
+  id: '/api/ayushman/abha',
+  path: '/api/ayushman/abha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAyushmanPhotoRoute = ApiAyushmanPhotoRouteImport.update({
   id: '/api/ayushman/photo',
   path: '/api/ayushman/photo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAyushmanPmjayRoute = ApiAyushmanPmjayRouteImport.update({
-  id: '/api/ayushman/pmjay',
-  path: '/api/ayushman/pmjay',
+const ApiAyushmanPmjayIdRoute = ApiAyushmanPmjayIdRouteImport.update({
+  id: '/api/ayushman/pmjay-id',
+  path: '/api/ayushman/pmjay-id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAyushmanRationRoute = ApiAyushmanRationRouteImport.update({
+  id: '/api/ayushman/ration',
+  path: '/api/ayushman/ration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAyushmanStatesRoute = ApiAyushmanStatesRouteImport.update({
@@ -139,8 +157,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
+  '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
-  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/pmjay-id': typeof ApiAyushmanPmjayIdRoute
+  '/api/ayushman/ration': typeof ApiAyushmanRationRoute
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
@@ -161,8 +182,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
+  '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
-  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/pmjay-id': typeof ApiAyushmanPmjayIdRoute
+  '/api/ayushman/ration': typeof ApiAyushmanRationRoute
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
@@ -184,8 +208,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/aadhaar': typeof ApiAyushmanAadhaarRoute
+  '/api/ayushman/abha': typeof ApiAyushmanAbhaRoute
   '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
-  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/pmjay-id': typeof ApiAyushmanPmjayIdRoute
+  '/api/ayushman/ration': typeof ApiAyushmanRationRoute
   '/api/ayushman/states': typeof ApiAyushmanStatesRoute
   '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
   '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
@@ -208,8 +235,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/aadhaar'
+    | '/api/ayushman/abha'
     | '/api/ayushman/photo'
-    | '/api/ayushman/pmjay'
+    | '/api/ayushman/pmjay-id'
+    | '/api/ayushman/ration'
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
@@ -230,8 +260,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/aadhaar'
+    | '/api/ayushman/abha'
     | '/api/ayushman/photo'
-    | '/api/ayushman/pmjay'
+    | '/api/ayushman/pmjay-id'
+    | '/api/ayushman/ration'
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
@@ -252,8 +285,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/aadhaar'
+    | '/api/ayushman/abha'
     | '/api/ayushman/photo'
-    | '/api/ayushman/pmjay'
+    | '/api/ayushman/pmjay-id'
+    | '/api/ayushman/ration'
     | '/api/ayushman/states'
     | '/api/family-info/lookup'
     | '/api/family-info/status'
@@ -275,8 +311,11 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAyushmanAadhaarRoute: typeof ApiAyushmanAadhaarRoute
+  ApiAyushmanAbhaRoute: typeof ApiAyushmanAbhaRoute
   ApiAyushmanPhotoRoute: typeof ApiAyushmanPhotoRoute
-  ApiAyushmanPmjayRoute: typeof ApiAyushmanPmjayRoute
+  ApiAyushmanPmjayIdRoute: typeof ApiAyushmanPmjayIdRoute
+  ApiAyushmanRationRoute: typeof ApiAyushmanRationRoute
   ApiAyushmanStatesRoute: typeof ApiAyushmanStatesRoute
   ApiFamilyInfoLookupRoute: typeof ApiFamilyInfoLookupRoute
   ApiFamilyInfoStatusRoute: typeof ApiFamilyInfoStatusRoute
@@ -341,6 +380,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ayushman/aadhaar': {
+      id: '/api/ayushman/aadhaar'
+      path: '/api/ayushman/aadhaar'
+      fullPath: '/api/ayushman/aadhaar'
+      preLoaderRoute: typeof ApiAyushmanAadhaarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ayushman/abha': {
+      id: '/api/ayushman/abha'
+      path: '/api/ayushman/abha'
+      fullPath: '/api/ayushman/abha'
+      preLoaderRoute: typeof ApiAyushmanAbhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ayushman/photo': {
       id: '/api/ayushman/photo'
       path: '/api/ayushman/photo'
@@ -348,11 +401,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAyushmanPhotoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/ayushman/pmjay': {
-      id: '/api/ayushman/pmjay'
-      path: '/api/ayushman/pmjay'
-      fullPath: '/api/ayushman/pmjay'
-      preLoaderRoute: typeof ApiAyushmanPmjayRouteImport
+    '/api/ayushman/pmjay-id': {
+      id: '/api/ayushman/pmjay-id'
+      path: '/api/ayushman/pmjay-id'
+      fullPath: '/api/ayushman/pmjay-id'
+      preLoaderRoute: typeof ApiAyushmanPmjayIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ayushman/ration': {
+      id: '/api/ayushman/ration'
+      path: '/api/ayushman/ration'
+      fullPath: '/api/ayushman/ration'
+      preLoaderRoute: typeof ApiAyushmanRationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ayushman/states': {
@@ -443,8 +503,11 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiAyushmanAadhaarRoute: ApiAyushmanAadhaarRoute,
+  ApiAyushmanAbhaRoute: ApiAyushmanAbhaRoute,
   ApiAyushmanPhotoRoute: ApiAyushmanPhotoRoute,
-  ApiAyushmanPmjayRoute: ApiAyushmanPmjayRoute,
+  ApiAyushmanPmjayIdRoute: ApiAyushmanPmjayIdRoute,
+  ApiAyushmanRationRoute: ApiAyushmanRationRoute,
   ApiAyushmanStatesRoute: ApiAyushmanStatesRoute,
   ApiFamilyInfoLookupRoute: ApiFamilyInfoLookupRoute,
   ApiFamilyInfoStatusRoute: ApiFamilyInfoStatusRoute,

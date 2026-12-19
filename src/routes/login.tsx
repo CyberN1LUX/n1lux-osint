@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+﻿import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -80,7 +80,7 @@ function LoginPage() {
     setInfo(null);
     void navigate({
       to: "/login",
-      search: (prev) => ({ ...prev, mode: nextMode }),
+      search: (prev: { mode?: "signin" | "signup" | "forgot"; redirect?: string }) => ({ ...prev, mode: nextMode }),
       replace: true,
     });
   };
@@ -254,3 +254,4 @@ function LoginPage() {
     />
   );
 }
+

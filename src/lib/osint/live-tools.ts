@@ -163,12 +163,12 @@ export async function runLiveLookup(
       break;
     case "aadhaar":
       body = await fetchRecord(
-        `/api/ayushman/pmjay?id=${encodeURIComponent(query)}&type=aadhaar&state=${encodeURIComponent(options.state)}`,
+        `/api/ayushman/aadhaar?id=${encodeURIComponent(query)}&state=${encodeURIComponent(options.state)}`,
       );
       break;
     case "ration":
       body = await fetchRecord(
-        `/api/ayushman/pmjay?id=${encodeURIComponent(query)}&type=ration&state=${encodeURIComponent(options.state)}`,
+        `/api/ayushman/ration?id=${encodeURIComponent(query)}&state=${encodeURIComponent(options.state)}`,
       );
       break;
     case "familyId":
@@ -176,12 +176,12 @@ export async function runLiveLookup(
       break;
     case "abha":
       body = await fetchRecord(
-        `/api/ayushman/pmjay?id=${encodeURIComponent(query)}&type=abha&state=${encodeURIComponent(options.state)}`,
+        `/api/ayushman/abha?id=${encodeURIComponent(query)}&state=${encodeURIComponent(options.state)}`,
       );
       break;
     case "pmjayId":
       body = await fetchRecord(
-        `/api/ayushman/pmjay?id=${encodeURIComponent(query)}&type=pmjay&state=${encodeURIComponent(options.state)}`,
+        `/api/ayushman/pmjay-id?id=${encodeURIComponent(query)}&state=${encodeURIComponent(options.state)}`,
       );
       break;
     case "rationOtp":
