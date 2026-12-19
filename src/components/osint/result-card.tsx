@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { downloadJson } from "@/lib/osint/export";
-import { resultToText, type MockResult } from "@/lib/osint/mock-data";
+import { resultToText, type LookupResult } from "@/lib/osint/mock-data";
 
 const CHARS_PER_TICK = 3;
 const TICK_MS = 22;
@@ -26,7 +26,7 @@ export function ResultSkeleton() {
 }
 
 /** Key-value result with a typing effect, plus copy, JSON download and print. */
-export function ResultCard({ result }: { result: MockResult }) {
+export function ResultCard({ result }: { result: LookupResult }) {
   const total = useMemo(
     () => result.fields.reduce((sum, field) => sum + field.value.length, 0),
     [result],
@@ -96,6 +96,23 @@ export function ResultCard({ result }: { result: MockResult }) {
             </div>
           ))}
         </dl>
+        {result.photos !== undefined && result.photos.length > 0 && (
+          <div className="mt-4 border-t border-glass-border pt-3">
+            <p className="text-xs font-medium text-muted-foreground">
+              Beneficiary photo{result.photos.length > 1 ? "s" : ""}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-3">
+              {result.photos.map((photo, index) => (
+                <img
+                  key={`${result.generatedAt}-${index}`}
+                  src={photo}
+                  alt={`Beneficiary ${index + 1}`}
+                  className="size-28 rounded-xl border border-glass-border object-cover"
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       <div className="mt-3 flex flex-wrap gap-2 print-hide">
         <Button type="button" variant="secondary" size="sm" onClick={copy}>

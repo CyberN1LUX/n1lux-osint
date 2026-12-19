@@ -1,4 +1,4 @@
-import { getTool, type ToolId } from "./tools";
+﻿import { getTool, type ToolId } from "./tools";
 
 /**
  * Sample results. Nothing here is looked up anywhere: every value is picked from the
@@ -8,15 +8,21 @@ import { getTool, type ToolId } from "./tools";
 
 export type ResultField = { label: string; value: string };
 
-export type MockResult = {
-  demo: true;
+export type LookupResult = {
+  demo: boolean;
   notice: string;
   toolId: ToolId;
   tool: string;
   query: string;
   generatedAt: string;
   fields: ResultField[];
+  /** Beneficiary images returned by a live API, as URLs or data URIs. */
+  photos?: string[];
+  /** Unflattened API response for Download JSON. */
+  raw?: unknown;
 };
+
+export type MockResult = LookupResult & { demo: true };
 
 export const DEMO_NOTICE = "Demo Mode, sample data only";
 
@@ -65,8 +71,22 @@ const BUILDERS: Record<ToolId, Builder> = {
     { label: "Ported", value: seed % 2 === 0 ? "No" : "Yes" },
     { label: "Spam score", value: `${seed % 40}/100 (low)` },
   ],
+  aadhaar: (query, seed) => [
+    { label: "Aadhaar", value: `XXXX XXXX ${query.slice(-4)}` },
+    { label: "Beneficiary", value: pick(NAMES, seed) },
+    { label: "PM-JAY status", value: seed % 3 === 0 ? "Eligible (sample)" : "Not found (sample)" },
+    { label: "State", value: pick(STATES, seed, 1) },
+    { label: "Photo", value: "Sample only - live API adds a photo" },
+  ],
   ration: (query, seed) => [
-    { label: "Card number", value: query },
+    { label: "Ration card", value: query },
+    { label: "Beneficiary", value: pick(NAMES, seed) },
+    { label: "PM-JAY status", value: seed % 3 === 0 ? "Eligible (sample)" : "Not found (sample)" },
+    { label: "State", value: pick(STATES, seed, 2) },
+    { label: "Photo", value: "Sample only - live API adds a photo" },
+  ],
+  familyId: (query, seed) => [
+    { label: "Family / card number", value: query },
     { label: "Head of household", value: pick(NAMES, seed) },
     { label: "Card type", value: pick(CARD_TYPES, seed) },
     { label: "Members", value: String((seed % 5) + 2) },
@@ -74,13 +94,26 @@ const BUILDERS: Record<ToolId, Builder> = {
     { label: "State", value: pick(STATES, seed, 2) },
     { label: "Status", value: "Active (sample)" },
   ],
-  aadhaar: (query, seed) => [
-    { label: "Number", value: `XXXX XXXX ${query.slice(-4)}` },
-    { label: "Holder", value: pick(NAMES, seed) },
-    { label: "Age band", value: pick(["18-30", "30-45", "45-60", "60+"], seed) },
+  abha: (query, seed) => [
+    { label: "ABHA ID", value: query },
+    { label: "Beneficiary", value: pick(NAMES, seed) },
+    { label: "PM-JAY status", value: seed % 3 === 0 ? "Eligible (sample)" : "Not found (sample)" },
     { label: "State", value: pick(STATES, seed, 1) },
-    { label: "Mobile linked", value: seed % 2 === 0 ? "Yes (ends XX42)" : "No" },
-    { label: "Status", value: "Verified (sample)" },
+    { label: "Photo", value: "Sample only - live API adds a photo" },
+  ],
+  pmjayId: (query, seed) => [
+    { label: "PM-JAY ID", value: query },
+    { label: "Beneficiary", value: pick(NAMES, seed) },
+    { label: "PM-JAY status", value: seed % 3 === 0 ? "Eligible (sample)" : "Not found (sample)" },
+    { label: "State", value: pick(STATES, seed, 1) },
+    { label: "Photo", value: "Sample only - live API adds a photo" },
+  ],
+  rationOtp: (query, seed) => [
+    { label: "Aadhaar", value: `XXXX XXXX ${query.slice(-4)}` },
+    { label: "OTP sent to", value: `XXXXX${String(seed % 10)}X${query.slice(-2)}` },
+    { label: "Card type", value: pick(CARD_TYPES, seed) },
+    { label: "Members", value: String((seed % 5) + 2) },
+    { label: "Status", value: "Verify OTP to see live details" },
   ],
   ip: (query, seed) => [
     { label: "IP address", value: query },
@@ -146,7 +179,7 @@ export function buildMockResult(toolId: ToolId, query: string, generatedAt: stri
   };
 }
 
-export function resultToText(result: MockResult): string {
+export function resultToText(result: LookupResult): string {
   const lines = result.fields.map((field) => `${field.label}: ${field.value}`);
   return [`${result.tool} (${result.notice})`, ...lines].join("\n");
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 
 import { buildMockResult, DEMO_NOTICE } from "@/lib/osint/mock-data";
 import { checkRate, RATE_LIMIT, RATE_WINDOW_MS } from "@/lib/osint/rate-limit";
@@ -95,8 +95,12 @@ describe("live filter", () => {
   it("filters by search text, category and favorites", () => {
     expect(filterTools("whois", "all", []).map((tool) => tool.id)).toEqual(["whois"]);
     expect(filterTools("", "identity", []).map((tool) => tool.id)).toEqual([
-      "ration",
       "aadhaar",
+      "ration",
+      "familyId",
+      "abha",
+      "pmjayId",
+      "rationOtp",
       "email",
     ]);
     expect(filterTools("", "favorites", ["vehicle"]).map((tool) => tool.id)).toEqual(["vehicle"]);

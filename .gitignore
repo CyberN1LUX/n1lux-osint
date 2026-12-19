@@ -30,3 +30,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python clients
+__pycache__/
+*.py[cod]
+api/ayushman/ayushman_devices.json
+api/ayushman/ayushman_token.json
+api/family-info/umang_session.json

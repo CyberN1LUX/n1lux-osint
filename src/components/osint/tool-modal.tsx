@@ -10,9 +10,11 @@ import { CoinIcon } from "@/components/ui/coin-icon";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DAILY_BONUS_COINS, LOOKUP_COIN_COST, SIGNUP_BONUS_COINS } from "@/lib/auth/account";
+import { isLiveTool } from "@/lib/osint/live-tools";
 import { buildMockResult, type MockResult } from "@/lib/osint/mock-data";
 import { getTool, type Tool } from "@/lib/osint/tools";
 import { validateInput } from "@/lib/osint/validators";
+import { LiveToolLookup, RationOtpLookup } from "./live-tool-lookup";
 import { useOsint } from "./osint-provider";
 import { ResultCard, ResultSkeleton } from "./result-card";
 
@@ -270,12 +272,30 @@ export function ToolModal() {
     >
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
         {tool !== undefined && launch !== null && (
-          <ToolLookup
-            key={`${tool.id}-${launch.nonce}`}
-            tool={tool}
-            initialQuery={launch.query}
-            onClose={closeTool}
-          />
+          <>
+            {tool.otpFlow === true ? (
+              <RationOtpLookup
+                key={`${tool.id}-${launch.nonce}`}
+                tool={tool}
+                initialQuery={launch.query}
+                onClose={closeTool}
+              />
+            ) : isLiveTool(tool.id) ? (
+              <LiveToolLookup
+                key={`${tool.id}-${launch.nonce}`}
+                tool={tool}
+                initialQuery={launch.query}
+                onClose={closeTool}
+              />
+            ) : (
+              <ToolLookup
+                key={`${tool.id}-${launch.nonce}`}
+                tool={tool}
+                initialQuery={launch.query}
+                onClose={closeTool}
+              />
+            )}
+          </>
         )}
       </DialogContent>
     </Dialog>

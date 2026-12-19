@@ -1,4 +1,4 @@
-import type { ToolId } from "./tools";
+﻿import type { ToolId } from "./tools";
 
 export type ValidationResult = { ok: true; value: string } | { ok: false; error: string };
 
@@ -32,16 +32,39 @@ const VALIDATORS: Record<ToolId, Validator> = {
     if (!/^[6-9]/.test(digits)) return fail("Indian mobile numbers start with 6, 7, 8 or 9.");
     return pass(digits);
   },
-  ration: (raw) => {
-    const value = raw.replace(/[\s-]/g, "").toUpperCase();
-    if (!/^[A-Z0-9]+$/.test(value)) return fail("Use letters and digits only.");
-    if (value.length < 8 || value.length > 15) return fail("A ration card number has 8 to 15 characters.");
-    return pass(value);
-  },
   aadhaar: (raw) => {
     const digits = raw.replace(/[\s-]/g, "");
     if (!/^\d+$/.test(digits)) return fail("Use digits only.");
-    if (digits.length !== 12) return fail("This number has exactly 12 digits.");
+    if (digits.length !== 12) return fail("Aadhaar has exactly 12 digits.");
+    if (/^[01]/.test(digits)) return fail("The number cannot start with 0 or 1.");
+    return pass(digits);
+  },
+  ration: (raw) => {
+    const value = raw.replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z0-9]+$/.test(value)) return fail("Use letters and digits only.");
+    if (value.length < 8 || value.length > 20) return fail("A ration card number has 8 to 20 characters.");
+    return pass(value);
+  },
+  familyId: (raw) => {
+    const value = raw.replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z0-9]+$/.test(value)) return fail("Use letters and digits only.");
+    if (value.length < 4 || value.length > 32) return fail("Family/ration card number looks invalid.");
+    return pass(value);
+  },
+  abha: (raw) => {
+    const value = raw.replace(/[\s-]/g, "");
+    if (!/^\d{14,17}$/.test(value)) return fail("Enter a valid ABHA ID (14-17 digits).");
+    return pass(value);
+  },
+  pmjayId: (raw) => {
+    const value = raw.replace(/[\s-]/g, "").toUpperCase();
+    if (!/^[A-Z0-9]{6,20}$/.test(value)) return fail("Enter a valid PM-JAY ID (6-20 letters/digits).");
+    return pass(value);
+  },
+  rationOtp: (raw) => {
+    const digits = raw.replace(/[\s-]/g, "");
+    if (!/^\d+$/.test(digits)) return fail("Use digits only.");
+    if (digits.length !== 12) return fail("Aadhaar has exactly 12 digits.");
     if (/^[01]/.test(digits)) return fail("The number cannot start with 0 or 1.");
     return pass(digits);
   },

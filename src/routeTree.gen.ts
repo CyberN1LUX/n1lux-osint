@@ -16,6 +16,19 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiAyushmanPhotoRouteImport } from './routes/api/ayushman/photo'
+import { Route as ApiAyushmanPmjayRouteImport } from './routes/api/ayushman/pmjay'
+import { Route as ApiAyushmanStatesRouteImport } from './routes/api/ayushman/states'
+import { Route as ApiFamilyInfoLookupRouteImport } from './routes/api/family-info/lookup'
+import { Route as ApiFamilyInfoStatusRouteImport } from './routes/api/family-info/status'
+import { Route as ApiMeraRationDetailsRouteImport } from './routes/api/mera-ration/details'
+import { Route as ApiMeraRationFinishRouteImport } from './routes/api/mera-ration/finish'
+import { Route as ApiMeraRationStartRouteImport } from './routes/api/mera-ration/start'
+import { Route as ApiMeraRationTokenizeRouteImport } from './routes/api/mera-ration/tokenize'
+import { Route as ApiTruecallerBulkRouteImport } from './routes/api/truecaller/bulk'
+import { Route as ApiTruecallerNormalizeRouteImport } from './routes/api/truecaller/normalize'
+import { Route as ApiTruecallerSearchRouteImport } from './routes/api/truecaller/search'
+import { Route as ApiTruecallerStatusRouteImport } from './routes/api/truecaller/status'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +65,71 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAyushmanPhotoRoute = ApiAyushmanPhotoRouteImport.update({
+  id: '/api/ayushman/photo',
+  path: '/api/ayushman/photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAyushmanPmjayRoute = ApiAyushmanPmjayRouteImport.update({
+  id: '/api/ayushman/pmjay',
+  path: '/api/ayushman/pmjay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAyushmanStatesRoute = ApiAyushmanStatesRouteImport.update({
+  id: '/api/ayushman/states',
+  path: '/api/ayushman/states',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFamilyInfoLookupRoute = ApiFamilyInfoLookupRouteImport.update({
+  id: '/api/family-info/lookup',
+  path: '/api/family-info/lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFamilyInfoStatusRoute = ApiFamilyInfoStatusRouteImport.update({
+  id: '/api/family-info/status',
+  path: '/api/family-info/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMeraRationDetailsRoute = ApiMeraRationDetailsRouteImport.update({
+  id: '/api/mera-ration/details',
+  path: '/api/mera-ration/details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMeraRationFinishRoute = ApiMeraRationFinishRouteImport.update({
+  id: '/api/mera-ration/finish',
+  path: '/api/mera-ration/finish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMeraRationStartRoute = ApiMeraRationStartRouteImport.update({
+  id: '/api/mera-ration/start',
+  path: '/api/mera-ration/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMeraRationTokenizeRoute = ApiMeraRationTokenizeRouteImport.update({
+  id: '/api/mera-ration/tokenize',
+  path: '/api/mera-ration/tokenize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTruecallerBulkRoute = ApiTruecallerBulkRouteImport.update({
+  id: '/api/truecaller/bulk',
+  path: '/api/truecaller/bulk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTruecallerNormalizeRoute = ApiTruecallerNormalizeRouteImport.update({
+  id: '/api/truecaller/normalize',
+  path: '/api/truecaller/normalize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTruecallerSearchRoute = ApiTruecallerSearchRouteImport.update({
+  id: '/api/truecaller/search',
+  path: '/api/truecaller/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTruecallerStatusRoute = ApiTruecallerStatusRouteImport.update({
+  id: '/api/truecaller/status',
+  path: '/api/truecaller/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +139,19 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
+  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/states': typeof ApiAyushmanStatesRoute
+  '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
+  '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
+  '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/start': typeof ApiMeraRationStartRoute
+  '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
+  '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
+  '/api/truecaller/search': typeof ApiTruecallerSearchRoute
+  '/api/truecaller/status': typeof ApiTruecallerStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +161,19 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
+  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/states': typeof ApiAyushmanStatesRoute
+  '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
+  '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
+  '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/start': typeof ApiMeraRationStartRoute
+  '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
+  '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
+  '/api/truecaller/search': typeof ApiTruecallerSearchRoute
+  '/api/truecaller/status': typeof ApiTruecallerStatusRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +184,19 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/ayushman/photo': typeof ApiAyushmanPhotoRoute
+  '/api/ayushman/pmjay': typeof ApiAyushmanPmjayRoute
+  '/api/ayushman/states': typeof ApiAyushmanStatesRoute
+  '/api/family-info/lookup': typeof ApiFamilyInfoLookupRoute
+  '/api/family-info/status': typeof ApiFamilyInfoStatusRoute
+  '/api/mera-ration/details': typeof ApiMeraRationDetailsRoute
+  '/api/mera-ration/finish': typeof ApiMeraRationFinishRoute
+  '/api/mera-ration/start': typeof ApiMeraRationStartRoute
+  '/api/mera-ration/tokenize': typeof ApiMeraRationTokenizeRoute
+  '/api/truecaller/bulk': typeof ApiTruecallerBulkRoute
+  '/api/truecaller/normalize': typeof ApiTruecallerNormalizeRoute
+  '/api/truecaller/search': typeof ApiTruecallerSearchRoute
+  '/api/truecaller/status': typeof ApiTruecallerStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +208,19 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/photo'
+    | '/api/ayushman/pmjay'
+    | '/api/ayushman/states'
+    | '/api/family-info/lookup'
+    | '/api/family-info/status'
+    | '/api/mera-ration/details'
+    | '/api/mera-ration/finish'
+    | '/api/mera-ration/start'
+    | '/api/mera-ration/tokenize'
+    | '/api/truecaller/bulk'
+    | '/api/truecaller/normalize'
+    | '/api/truecaller/search'
+    | '/api/truecaller/status'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +230,19 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/photo'
+    | '/api/ayushman/pmjay'
+    | '/api/ayushman/states'
+    | '/api/family-info/lookup'
+    | '/api/family-info/status'
+    | '/api/mera-ration/details'
+    | '/api/mera-ration/finish'
+    | '/api/mera-ration/start'
+    | '/api/mera-ration/tokenize'
+    | '/api/truecaller/bulk'
+    | '/api/truecaller/normalize'
+    | '/api/truecaller/search'
+    | '/api/truecaller/status'
   id:
     | '__root__'
     | '/'
@@ -109,6 +252,19 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/reset-password'
+    | '/api/ayushman/photo'
+    | '/api/ayushman/pmjay'
+    | '/api/ayushman/states'
+    | '/api/family-info/lookup'
+    | '/api/family-info/status'
+    | '/api/mera-ration/details'
+    | '/api/mera-ration/finish'
+    | '/api/mera-ration/start'
+    | '/api/mera-ration/tokenize'
+    | '/api/truecaller/bulk'
+    | '/api/truecaller/normalize'
+    | '/api/truecaller/search'
+    | '/api/truecaller/status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +275,19 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAyushmanPhotoRoute: typeof ApiAyushmanPhotoRoute
+  ApiAyushmanPmjayRoute: typeof ApiAyushmanPmjayRoute
+  ApiAyushmanStatesRoute: typeof ApiAyushmanStatesRoute
+  ApiFamilyInfoLookupRoute: typeof ApiFamilyInfoLookupRoute
+  ApiFamilyInfoStatusRoute: typeof ApiFamilyInfoStatusRoute
+  ApiMeraRationDetailsRoute: typeof ApiMeraRationDetailsRoute
+  ApiMeraRationFinishRoute: typeof ApiMeraRationFinishRoute
+  ApiMeraRationStartRoute: typeof ApiMeraRationStartRoute
+  ApiMeraRationTokenizeRoute: typeof ApiMeraRationTokenizeRoute
+  ApiTruecallerBulkRoute: typeof ApiTruecallerBulkRoute
+  ApiTruecallerNormalizeRoute: typeof ApiTruecallerNormalizeRoute
+  ApiTruecallerSearchRoute: typeof ApiTruecallerSearchRoute
+  ApiTruecallerStatusRoute: typeof ApiTruecallerStatusRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +341,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ayushman/photo': {
+      id: '/api/ayushman/photo'
+      path: '/api/ayushman/photo'
+      fullPath: '/api/ayushman/photo'
+      preLoaderRoute: typeof ApiAyushmanPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ayushman/pmjay': {
+      id: '/api/ayushman/pmjay'
+      path: '/api/ayushman/pmjay'
+      fullPath: '/api/ayushman/pmjay'
+      preLoaderRoute: typeof ApiAyushmanPmjayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ayushman/states': {
+      id: '/api/ayushman/states'
+      path: '/api/ayushman/states'
+      fullPath: '/api/ayushman/states'
+      preLoaderRoute: typeof ApiAyushmanStatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/family-info/lookup': {
+      id: '/api/family-info/lookup'
+      path: '/api/family-info/lookup'
+      fullPath: '/api/family-info/lookup'
+      preLoaderRoute: typeof ApiFamilyInfoLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/family-info/status': {
+      id: '/api/family-info/status'
+      path: '/api/family-info/status'
+      fullPath: '/api/family-info/status'
+      preLoaderRoute: typeof ApiFamilyInfoStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mera-ration/details': {
+      id: '/api/mera-ration/details'
+      path: '/api/mera-ration/details'
+      fullPath: '/api/mera-ration/details'
+      preLoaderRoute: typeof ApiMeraRationDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mera-ration/finish': {
+      id: '/api/mera-ration/finish'
+      path: '/api/mera-ration/finish'
+      fullPath: '/api/mera-ration/finish'
+      preLoaderRoute: typeof ApiMeraRationFinishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mera-ration/start': {
+      id: '/api/mera-ration/start'
+      path: '/api/mera-ration/start'
+      fullPath: '/api/mera-ration/start'
+      preLoaderRoute: typeof ApiMeraRationStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mera-ration/tokenize': {
+      id: '/api/mera-ration/tokenize'
+      path: '/api/mera-ration/tokenize'
+      fullPath: '/api/mera-ration/tokenize'
+      preLoaderRoute: typeof ApiMeraRationTokenizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/truecaller/bulk': {
+      id: '/api/truecaller/bulk'
+      path: '/api/truecaller/bulk'
+      fullPath: '/api/truecaller/bulk'
+      preLoaderRoute: typeof ApiTruecallerBulkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/truecaller/normalize': {
+      id: '/api/truecaller/normalize'
+      path: '/api/truecaller/normalize'
+      fullPath: '/api/truecaller/normalize'
+      preLoaderRoute: typeof ApiTruecallerNormalizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/truecaller/search': {
+      id: '/api/truecaller/search'
+      path: '/api/truecaller/search'
+      fullPath: '/api/truecaller/search'
+      preLoaderRoute: typeof ApiTruecallerSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/truecaller/status': {
+      id: '/api/truecaller/status'
+      path: '/api/truecaller/status'
+      fullPath: '/api/truecaller/status'
+      preLoaderRoute: typeof ApiTruecallerStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +443,19 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiAyushmanPhotoRoute: ApiAyushmanPhotoRoute,
+  ApiAyushmanPmjayRoute: ApiAyushmanPmjayRoute,
+  ApiAyushmanStatesRoute: ApiAyushmanStatesRoute,
+  ApiFamilyInfoLookupRoute: ApiFamilyInfoLookupRoute,
+  ApiFamilyInfoStatusRoute: ApiFamilyInfoStatusRoute,
+  ApiMeraRationDetailsRoute: ApiMeraRationDetailsRoute,
+  ApiMeraRationFinishRoute: ApiMeraRationFinishRoute,
+  ApiMeraRationStartRoute: ApiMeraRationStartRoute,
+  ApiMeraRationTokenizeRoute: ApiMeraRationTokenizeRoute,
+  ApiTruecallerBulkRoute: ApiTruecallerBulkRoute,
+  ApiTruecallerNormalizeRoute: ApiTruecallerNormalizeRoute,
+  ApiTruecallerSearchRoute: ApiTruecallerSearchRoute,
+  ApiTruecallerStatusRoute: ApiTruecallerStatusRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
