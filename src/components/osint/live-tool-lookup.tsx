@@ -292,6 +292,7 @@ export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
       return;
     }
     setError(null);
+    setResult(null);
     setLoading(true);
     try {
       const response = await startRationOtp(checked.value);
@@ -299,6 +300,22 @@ export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
         throw new Error(response.message !== "" ? response.message : "Could not send OTP.");
       }
       setStart(response);
+      setResult({
+        demo: false,
+        notice: "Live Mera Ration OTP result",
+        toolId: "rationOtp",
+        tool: "Mera Ration (Aadhaar OTP)",
+        query: checked.value,
+        generatedAt: new Date().toISOString(),
+        fields: [
+          ...(response.rationCardNumber !== ""
+            ? [{ label: "Ration Card Number", value: response.rationCardNumber }]
+            : []),
+          ...(response.message !== "" ? [{ label: "Message", value: response.message }] : []),
+          { label: "OTP Status", value: response.txnId !== "" ? "OTP sent" : "OTP not confirmed" },
+        ],
+        raw: response.raw,
+      });
       if (response.message !== "") toast.success(response.message);
     } catch (caught) {
       const message = errorMessage(caught, "Could not send OTP.");
@@ -339,10 +356,10 @@ export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
 
   return (
     <>
-      <DialogHeader className="text-left">
+      <DialogHeader className="text-center sm:text-center">
         <DialogTitle>Mera Ration (Aadhaar OTP)</DialogTitle>
         <DialogDescription className="mt-1">
-          Step 1 sends OTP to the Aadhaar-linked mobile. Step 2 verifies OTP and shows ration details.
+          Enter Aadhaar to send OTP and fetch ration details.
         </DialogDescription>
       </DialogHeader>
       <GateNotice
@@ -423,11 +440,7 @@ export function RationOtpLookup({ initialQuery, onClose }: LookupProps) {
       <div aria-live="polite">
         {loading && <ResultSkeleton />}
         {!loading && result !== null && <ResultCard key={result.generatedAt} result={result} />}
-        {!loading && result === null && (
-          <p className="rounded-[18px] border border-dashed border-glass-border p-5 text-center text-sm text-muted-foreground">
-            {start === null ? "Enter Aadhaar and send OTP." : "Enter OTP to fetch ration details."}
-          </p>
-        )}
+        {!loading && result === null && null}
       </div>
     </>
   );
