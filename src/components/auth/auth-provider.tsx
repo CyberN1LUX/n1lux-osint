@@ -2,7 +2,6 @@ import type { Session, User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
-import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import {
   canClaimDailyBonus,
@@ -192,16 +191,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signInWithGoogle = useCallback(async (): Promise<OAuthSignInResult> => {
-    const redirectUri =
+    const redirectTo =
       typeof window !== "undefined" ? window.location.origin : undefined;
-    const result = await lovable.auth.signInWithOAuth(
-      "google",
-      redirectUri !== undefined ? { redirect_uri: redirectUri } : undefined,
-    );
-    if (result.error) {
-      return { ok: false, error: result.error.message };
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      ...(redirectTo !== undefined ? { options: { redirectTo } } : {}),
+    });
+    if (error) {
+      return { ok: false, error: error.message };
     }
-    return { ok: true, redirected: Boolean(result.redirected) };
+    return { ok: true, redirected: Boolean(data.url) };
   }, []);
 
   const signInWithGitHub = useCallback(async (): Promise<OAuthSignInResult> => {
